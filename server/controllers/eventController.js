@@ -1,4 +1,7 @@
+import mongoose from "mongoose";
 import Event from "../models/Event.js";
+
+const escapeRegex = (text) => String(text).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
 const createEvent = async (req, res) => {
     try {
@@ -141,6 +144,12 @@ const getEvents = async (req, res) => {
 
 const getEventById = async (req, res) => {
     try {
+        if (!mongoose.isValidObjectId(req.params.id)) {
+            return res.status(404).json({
+                success: false,
+                msg: "Event not found"
+            })
+        }
         const events = await Event.findById(req.params.id)
         if (!events) {
             return res.status(404).json({
@@ -225,8 +234,6 @@ const updateEvent = async (req, res) => {
             error: error.message
         })
     }
-
-
 }
 
 const deleteEvent = async (req, res) => {

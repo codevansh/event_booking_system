@@ -1,3 +1,4 @@
+import mongoose from 'mongoose'
 import Booking from '../models/Booking.js'
 import Event from '../models/Event.js'
 
@@ -10,6 +11,13 @@ const createBooking = async (req, res) => {
             return res.status(400).json({
                 success: false,
                 msg: "Tickets must be a positive integer"
+            })
+        }
+
+        if (!mongoose.isValidObjectId(bookedFor)) {
+            return res.status(400).json({
+                success: false,
+                msg: "A valid event is required"
             })
         }
 
@@ -181,7 +189,9 @@ const getAllBookings = async (req, res) => {
 
 const getBookingsById = async (req, res) => {
     try {
-        const booking = await Booking.find().populate('bookedBy', 'name email').populate('bookedFor')
+        const booking = mongoose.isValidObjectId(req.params.id)
+            ? await Booking.findById(req.params.id).populate('bookedBy', 'name email').populate('bookedFor')
+            : null
 
         if (!booking) {
             return res.status(404).json({

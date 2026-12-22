@@ -2,8 +2,8 @@
 
 A full-stack MERN Event Booking Application that allows users to discover events, book tickets, manage reservations, and cancel tickets. It also provides administrative functionality for managing events and monitoring bookings.
 
-**Developed by:** Vansh Mehta
-**Live Demo Link:** https://event-booking-system-one-beryl.vercel.app/
+- **Developed by:** Vansh Mehta
+- **Live Demo Link:** https://event-booking-system-one-beryl.vercel.app/
 
 ---
 
